@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #FAF8F3;
+  --color-cream: #F3EFE4;
+  --color-forest: #1E4D3B;
+  --color-forest-dark: #15382B;
+  --color-forest-light: #2D6A4F;
+  --color-sage: #E6EFEA;
+  --color-harvest: #D9822B;
+  --color-harvest-light: #FEF3E2;
+  --color-ink: #1F2924;
+  --color-muted: #52635A;
+  --color-line: #E4DFD3;
+  --color-alert: #C2410C;
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(30, 77, 59, 0.04);
+}
+
+.card-surface-hover {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card-surface-hover:hover {
+  transform: translateY(-2px);
+  border-color: #C7D6CE;
+  box-shadow: 0 10px 24px -10px rgba(30, 77, 59, 0.14);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-forest);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1.125rem;
+  transition: background-color 150ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-forest-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: var(--color-forest);
+  border: 1px solid #C7D6CE;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1.125rem;
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-sage);
+  border-color: var(--color-forest-light);
+}
+
+.input-field {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #D5CFC2;
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-forest-light);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}

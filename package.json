@@ -1,0 +1,23 @@
+{
+  "name": "smart-reach-out",
+  "version": "1.0.0",
+  "description": "Smart Reach-Out: Dynamic farmer support, resource hub, and community collaboration platform with Google Sites embed support.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node server/index.js",
+    "build": "npm --prefix client run build",
+    "test": "node --test --test-reporter=spec server/tests/api.test.js",
+    "migrate": "node server/migrate.js",
+    "seed": "node server/seed.js --force",
+    "create-staff": "node server/create-staff.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.0.0",
+    "pg": "^8.23.1"
+  }
+}
